@@ -1,26 +1,27 @@
 import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import { ErrorBoundary } from './errorBoundary';
+import { BuggyComponent } from './components/BuggyComponent';
+import { EventErrorButton } from './components/EventErrorButton';
+import { AsyncErrorButton } from './components/AsyncErrorButton';
 
-function App() {
+export default function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div style={{ padding: 32 }}>
+      <h1>React Error Boundary Demo</h1>
+
+       <ErrorBoundary fallback={<div>Oops! An error occurred.............</div>}>
+            <BuggyComponent/>
+            </ErrorBoundary>
+
+      <div style={{ marginTop: 20 }}>
+        <EventErrorButton />
+      </div>
+
+      <div style={{ marginTop: 20 }}>
+        <AsyncErrorButton />
+      </div>
+
+
     </div>
   );
 }
-
-export default App;
